@@ -4,6 +4,7 @@ Index banane ke liye:   python -m app.vector_store
 Dobara se banane ke liye: python -m app.vector_store --rebuild
 """
 import argparse
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -72,10 +73,21 @@ def build_index(rebuild: bool = False) -> Chroma:
 def get_retriever():
     vs = build_index(rebuild=False)  # khali ho to khud index bana deta hai
 
-    retriever = vs.as_retriever(
+    dense = vs.as_retriever(
         search_type=app_params.search_type,
         search_kwargs={"k": app_params.k},
     )
+
+    # hybrid: BM25 (exact words like "MAI", "4GB", "50MB") + dense (meaning)
+    from langchain_classic.retrievers import EnsembleRetriever
+    from langchain_community.retrievers import BM25Retriever
+
+    bm25 = BM25Retriever.from_documents(
+        load_chunks(),
+        preprocess_func=lambda t: re.findall(r"\w+", t.lower()),
+        k=app_params.k,
+    )
+    retriever = EnsembleRetriever(retrievers=[bm25, dense], weights=[0.5, 0.5])
 
     if app_params.contextual_compression:
         from langchain_classic.retrievers import ContextualCompressionRetriever
@@ -93,7 +105,10 @@ def get_retriever():
             base_compressor=compressor, base_retriever=retriever
         )
 
-    return retriever
+    # hybrid can return up to 2*k chunks; keep the top k (less noise in context)
+    from langchain_core.runnables import RunnableLambda
+
+    return retriever | RunnableLambda(lambda docs: docs[: app_params.k])
 
 
 if __name__ == "__main__":

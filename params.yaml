@@ -5,12 +5,12 @@ rag_app:
   llm: openai/gpt-oss-20b            # Groq ka model ID (ollama ho to e.g. qwen3:1.7b)
   embedding_model: nomic-embed-text:latest
   embedding_dimensions: 768          # nomic-embed-text ka asli size (3072 ghalat tha)
-  chunk_size: 270
+  chunk_size: 200
   chunk_overlap: 30
   tokenizer_encoding: o200k_base
-  collection_name: rag_demo_nomic    # naya naam: purana rag_demo bge (384-dim) tha, mix nahi hona chahiye
+  collection_name: rag_demo_nomic_c200    # naya naam: purana rag_demo bge (384-dim) tha, mix nahi hona chahiye
   search_type: similarity
-  k: 3
+  k: 4
   contextual_compression: false      # 1.7b model ke sath slow/noisy hai; true karke try kar sakte hain
   compression_llm: qwen3:1.7b
 
@@ -35,8 +35,8 @@ golden_dataset:
     max_contexts_per_document: 1
     context_threshold: 0.7
     max_context_retries: 2
-    context_chunk_size: 300
-    context_chunk_overlap: 30
+    context_chunk_size: 100
+    context_chunk_overlap: 10
 
 # evaluation dataset
 evaluation_dataset:

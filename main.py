@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from transcript_utils import load_and_clean_transcripts
+from utils.transcript_utils import load_and_clean_transcripts
 
 
 def main():

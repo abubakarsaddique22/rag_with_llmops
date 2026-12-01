@@ -57,8 +57,18 @@ def get_chat_model(model: str | None = None, temperature: float = 0):
 # store's contextual-compression retriever, and the /health dependency check
 llm = get_chat_model()
 
+# nomic-embed-text needs task prefixes: documents get "search_document: ",
+# queries get "search_query: ". Without them retrieval quality drops.
+class NomicEmbeddings(OllamaEmbeddings):
+    def embed_documents(self, texts):
+        return super().embed_documents([f"search_document: {t}" for t in texts])
+
+    def embed_query(self, text):
+        return super().embed_query(f"search_query: {text}")
+
+
 # shared embedding client -- used by the Chroma vector store
-embedder = OllamaEmbeddings(
+embedder = NomicEmbeddings(
     model=app_params.embedding_model,
     base_url=OLLAMA_BASE_URL,
 )

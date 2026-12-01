@@ -28,7 +28,7 @@ def load_and_clean_transcripts(original_dir: Path | str,
     # create the new directory
     NEW_PATH.mkdir(parents=True, exist_ok=True)
     
-    transcripts = ORIGINAL_PATH.glob("*.txt")
+    transcripts = ORIGINAL_PATH.glob(pattern="*txt")
     for transcript_path in transcripts:
         # read the text file
         file_content = transcript_path.read_text(encoding="utf-8")
@@ -44,7 +44,7 @@ def load_and_clean_transcripts(original_dir: Path | str,
 
 
 if __name__ == "__main__":
-    REPO_ROOT = Path(__file__).resolve().parent
+    REPO_ROOT = Path(__file__).resolve().parent.parent
 
     load_and_clean_transcripts(REPO_ROOT / "data" / "raw",
                                REPO_ROOT / "data" / "processed")

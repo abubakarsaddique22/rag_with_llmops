@@ -3,27 +3,20 @@ from typing import TypedDict
 from langchain_core.documents import Document
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
-# from langfuse import get_client
+from langfuse import get_client
 from langgraph.graph import END, START, StateGraph
 
 from app.clients import app_params, llm
 from app.vector_store import get_retriever
 
-# # langfuse client
-# langfuse = get_client()
+# langfuse client
+langfuse = get_client()
 
-# # load system prompt
-# system_prompt = langfuse.get_prompt(
-#     name="rag_app_system_prompt",
-#     type="text",
-#     label=app_params.prompt_label
-# )
-
-
-SYSTEM_PROMPT = (
-    "You are a helpful assistant. Answer the user query based on the given "
-    "context only. If you do not know the answer say I don't know. "
-    "Do not add any preamble to the response"
+# load system prompt
+system_prompt = langfuse.get_prompt(
+    name="rag_app_system_prompt",
+    type="text",
+    label=app_params.prompt_label
 )
 
 
@@ -50,7 +43,7 @@ def retrieve(state: RAGState) -> dict:
 def augmentation(state: RAGState) -> dict:
 
     prompt = ChatPromptTemplate.from_messages([
-        ("system", SYSTEM_PROMPT),
+        ("system", system_prompt.prompt),
         ("human", "context: {context}\n\nquery: {query}")
     ])
 

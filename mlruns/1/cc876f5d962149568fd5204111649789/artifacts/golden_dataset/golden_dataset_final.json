@@ -1,0 +1,101 @@
+[
+    {
+        "input": "What is MAI Code Flash’s main purpose in coding assistance and development?",
+        "actual_output": null,
+        "expected_output": "MAI Code Flash is designed primarily as a coding assistant and development tool, providing features similar to GitHub Copilot and Visual Studio’s code completion. It operates with a 5‑billion‑parameter active core (up to 35 billion active at times) and a 256k context window, enabling it to understand and generate code, fix bugs, and support agentic tasks in software development.",
+        "context": [
+            "?\nSecond its modernization\nMAI code flash one\nBasically it is made for coding purpose\nAnd this model\nSlowly slowly\nWhich is its everyday tool\nLike github co pilot visual studio\nPushes in this\nOver the time\nMAI code one flash model\nYou can see in github co pilot and visual studio\nCode\nAgain MAI is again\nMOE model\nMixed of expert model\nAt one time only 5 billion parameters\nAre active\nRight?\n",
+            " one time\nOnly 35 billion parameters are active\nBecause of which you can\nConsider it a small model\nIt has knowledge of\n1 trillion dollar parameter\nBut only once\nActive 35 billion parameters\nRight?\nRight?\nIf I talk about\nIts memory\nSo 256k context window\nThat is very huge\nTo store any previous context\nOr message history\nTo store any task or input\nThis is huge context window\nRight?\nSecond its modernization\nMAI code flash",
+            " 5 billion parameters\nAre active\nRight?\nEven after 5 billion parameters\nIt performs very well\nIn agentic task\nRight?\nLike you work with\nClot over agentic\nIt works itself\nSimilarly your MAI code one flash\nCan also work\nRight?\nYou can use this model\nTo build application\nTo fix bugs\nYou can do everything in this\nMicrosoft also gave voice to code feature\nIn this\nAgain I read in reddit\nPeople were saying"
+        ],
+        "source_file": "C:/Users/abubakar/Desktop/llm_project/data/processed/1.txt"
+    },
+    {
+        "input": "Identify MAI Code Flash features: 5‑35B params, 256k context, agentic tasks, bug fixing, voice coding.",
+        "actual_output": null,
+        "expected_output": "MAI Code Flash features: 5‑35 B active parameters, 256k‑token context window, agentic task handling, bug‑fixing capabilities, and voice‑coding support.",
+        "context": [
+            "?\nSecond its modernization\nMAI code flash one\nBasically it is made for coding purpose\nAnd this model\nSlowly slowly\nWhich is its everyday tool\nLike github co pilot visual studio\nPushes in this\nOver the time\nMAI code one flash model\nYou can see in github co pilot and visual studio\nCode\nAgain MAI is again\nMOE model\nMixed of expert model\nAt one time only 5 billion parameters\nAre active\nRight?\n",
+            " one time\nOnly 35 billion parameters are active\nBecause of which you can\nConsider it a small model\nIt has knowledge of\n1 trillion dollar parameter\nBut only once\nActive 35 billion parameters\nRight?\nRight?\nIf I talk about\nIts memory\nSo 256k context window\nThat is very huge\nTo store any previous context\nOr message history\nTo store any task or input\nThis is huge context window\nRight?\nSecond its modernization\nMAI code flash",
+            " 5 billion parameters\nAre active\nRight?\nEven after 5 billion parameters\nIt performs very well\nIn agentic task\nRight?\nLike you work with\nClot over agentic\nIt works itself\nSimilarly your MAI code one flash\nCan also work\nRight?\nYou can use this model\nTo build application\nTo fix bugs\nYou can do everything in this\nMicrosoft also gave voice to code feature\nIn this\nAgain I read in reddit\nPeople were saying"
+        ],
+        "source_file": "C:/Users/abubakar/Desktop/llm_project/data/processed/1.txt"
+    },
+    {
+        "input": "How many active parameters does MAI code flash have, and what is its context window size, including any limits?",
+        "actual_output": null,
+        "expected_output": "MAI Code Flash has 5 billion active parameters and a context window of 256 k tokens.",
+        "context": [
+            "?\nSecond its modernization\nMAI code flash one\nBasically it is made for coding purpose\nAnd this model\nSlowly slowly\nWhich is its everyday tool\nLike github co pilot visual studio\nPushes in this\nOver the time\nMAI code one flash model\nYou can see in github co pilot and visual studio\nCode\nAgain MAI is again\nMOE model\nMixed of expert model\nAt one time only 5 billion parameters\nAre active\nRight?\n",
+            " one time\nOnly 35 billion parameters are active\nBecause of which you can\nConsider it a small model\nIt has knowledge of\n1 trillion dollar parameter\nBut only once\nActive 35 billion parameters\nRight?\nRight?\nIf I talk about\nIts memory\nSo 256k context window\nThat is very huge\nTo store any previous context\nOr message history\nTo store any task or input\nThis is huge context window\nRight?\nSecond its modernization\nMAI code flash",
+            " 5 billion parameters\nAre active\nRight?\nEven after 5 billion parameters\nIt performs very well\nIn agentic task\nRight?\nLike you work with\nClot over agentic\nIt works itself\nSimilarly your MAI code one flash\nCan also work\nRight?\nYou can use this model\nTo build application\nTo fix bugs\nYou can do everything in this\nMicrosoft also gave voice to code feature\nIn this\nAgain I read in reddit\nPeople were saying"
+        ],
+        "source_file": "C:/Users/abubakar/Desktop/llm_project/data/processed/1.txt"
+    },
+    {
+        "input": "Describe 4GB LLM loading, chunking, computing on 6GB GPU with 50MB cache, ensuring alignment.",
+        "actual_output": null,
+        "expected_output": "A 4 GB LLM is loaded into the GPU’s 6 GB memory. The model is split into chunks that fit into the 50 MB on‑chip cache. During inference, each chunk is streamed from the 6 GB memory into the 50 MB cache, processed by the GPU’s compute units, and the results are written back. This chunk‑by‑chunk pipeline keeps the working set within the 6 GB limit while leveraging the fast 50 MB cache for alignment and quick access.",
+        "context": [
+            " say I\nuse an open source LLM which is 4GB\nso what will happen\nthat open source LLM will come and store\nmy memory unit\nok\nbut now\nin GPU there are calculations\nand this memory unit can't do calculations\nthe calculation is\nprocessing unit\nand this processing unit also has\na very small memory of its own\nlet's say 50 MB\nok\nso what will happen\nthis is a 4GB model\nI will explain how to",
+            "one is\nyour\nprocessing unit\nand the other one is\nyour memory unit\nok, let's say I said\nmy GPU is 6GB\nso 6GB GPU means\nthis memory unit is 6GB\nand this processing unit\nthis is basically a smart calculator\nit does very fast calculations\nright? now what happens basically\nwhenever you use an open source LLM\nI will tell you how it works\nlet's say I\nuse an open source LLM which",
+            " a 4GB model\nI will explain how to generate the output\nwhat will happen\nthis 4GB model\nwill go chunk by chunk\nin the processing unit\nso now\nmy 4GB model\nand these are its chunks\n50 MB\nand this is my memory\nand this is my processing unit\nwhere very fast calculations are done\nand this\nprocessing unit is so powerful\nthat it can do thousands of calculations at once\nbut how to use\nthis processing unit\nfirst"
+        ],
+        "source_file": "C:/Users/abubakar/Desktop/llm_project/data/processed/2.txt"
+    },
+    {
+        "input": "Can a 6GB GPU run thousands concurrent ops on a 4GB LLM with 50MB cache?",
+        "actual_output": null,
+        "expected_output": "Yes. A 6 GB GPU can load a 4 GB LLM into its memory and use its 50 MB cache for intermediate activations. The GPU’s many cores can then execute thousands of parallel operations on the model’s tensors, so concurrent inference or training steps are possible as long as the total memory usage stays below 6 GB.",
+        "context": [
+            " say I\nuse an open source LLM which is 4GB\nso what will happen\nthat open source LLM will come and store\nmy memory unit\nok\nbut now\nin GPU there are calculations\nand this memory unit can't do calculations\nthe calculation is\nprocessing unit\nand this processing unit also has\na very small memory of its own\nlet's say 50 MB\nok\nso what will happen\nthis is a 4GB model\nI will explain how to",
+            "one is\nyour\nprocessing unit\nand the other one is\nyour memory unit\nok, let's say I said\nmy GPU is 6GB\nso 6GB GPU means\nthis memory unit is 6GB\nand this processing unit\nthis is basically a smart calculator\nit does very fast calculations\nright? now what happens basically\nwhenever you use an open source LLM\nI will tell you how it works\nlet's say I\nuse an open source LLM which",
+            " a 4GB model\nI will explain how to generate the output\nwhat will happen\nthis 4GB model\nwill go chunk by chunk\nin the processing unit\nso now\nmy 4GB model\nand these are its chunks\n50 MB\nand this is my memory\nand this is my processing unit\nwhere very fast calculations are done\nand this\nprocessing unit is so powerful\nthat it can do thousands of calculations at once\nbut how to use\nthis processing unit\nfirst"
+        ],
+        "source_file": "C:/Users/abubakar/Desktop/llm_project/data/processed/2.txt"
+    },
+    {
+        "input": "How to chunk‑process a 4GB LLM on a 6GB GPU with 50MB compute cache?",
+        "actual_output": null,
+        "expected_output": "Use a streaming approach: split the 4 GB model into 50 MB chunks that fit in the 50 MB compute cache. Load each chunk into the GPU memory, run inference on that chunk, then discard it before loading the next. This keeps the 6 GB GPU memory free for intermediate activations while the 50 MB cache handles the fast calculations. Repeat until all chunks are processed.",
+        "context": [
+            " say I\nuse an open source LLM which is 4GB\nso what will happen\nthat open source LLM will come and store\nmy memory unit\nok\nbut now\nin GPU there are calculations\nand this memory unit can't do calculations\nthe calculation is\nprocessing unit\nand this processing unit also has\na very small memory of its own\nlet's say 50 MB\nok\nso what will happen\nthis is a 4GB model\nI will explain how to",
+            "one is\nyour\nprocessing unit\nand the other one is\nyour memory unit\nok, let's say I said\nmy GPU is 6GB\nso 6GB GPU means\nthis memory unit is 6GB\nand this processing unit\nthis is basically a smart calculator\nit does very fast calculations\nright? now what happens basically\nwhenever you use an open source LLM\nI will tell you how it works\nlet's say I\nuse an open source LLM which",
+            " a 4GB model\nI will explain how to generate the output\nwhat will happen\nthis 4GB model\nwill go chunk by chunk\nin the processing unit\nso now\nmy 4GB model\nand these are its chunks\n50 MB\nand this is my memory\nand this is my processing unit\nwhere very fast calculations are done\nand this\nprocessing unit is so powerful\nthat it can do thousands of calculations at once\nbut how to use\nthis processing unit\nfirst"
+        ],
+        "source_file": "C:/Users/abubakar/Desktop/llm_project/data/processed/2.txt"
+    },
+    {
+        "input": "How do numeric embeddings encode semantic intent for query matching, and why reuse same model?",
+        "actual_output": null,
+        "expected_output": "Numeric embeddings encode semantic intent by mapping text to high‑dimensional vectors that preserve meaning relationships; similar intents produce nearby vectors. Reusing the same embedding model for both document chunks and queries ensures they live in the same vector space, enabling direct similarity comparison for accurate query matching.",
+        "context": [
+            "to this embedding model\nand I converted it into numbers\nnow I used\nthis embedding model\nin this converted embedding\nand this is a deep learning model\nto convert this\nI would have to use compute\ntime, cost\nbecause I haven't developed it\nI am using it from somewhere\nso I have to bear the cost of\nAPI calls\nso I can't throw it\nso what I have to do\nI have to save these embeddings\n",
+            " tutor told me\nso I need exactly that answer\nso in this particular phase\nwhat will happen\nmy query\nwill be converted to a query vector\nbecause again\nmy model cannot understand text\nso I will convert it to numbers\nand to convert it to numbers\nI will use the same embedding model\nnow what will be the benefit\nusing the same embedding model\nthe benefit will be\nlike my chunks have been converted to vectors\nin the same style\nmy query",
+            "represent it in numbers\nwe don't just represent it in numbers\nwe use a smart\napproach in it\nour embedding models\nconvert text into numbers\nbut at the time\nof this conversion\nwhatever meaning is there in our text\nif I tell it in technical terms\nit is called semantic meaning\nmeans\nthe intent of my text\nis captured in numbers\nso what I did\nI sent every chunk\nto this embedding model\nand I converted it"
+        ],
+        "source_file": "C:/Users/abubakar/Desktop/llm_project/data/processed/3.txt"
+    },
+    {
+        "input": "Compare saving pre‑computed embeddings versus re‑embedding queries for reducing API usage and cost.",
+        "actual_output": null,
+        "expected_output": "Saving pre‑computed embeddings cuts API calls to the embedding model, reducing both compute time and cost. When a query is re‑embedded each time, you pay for every API request; with pre‑computed embeddings you only embed the query once, then perform cheap vector similarity searches. Thus, pre‑computing embeddings is the more cost‑effective strategy for large or frequent queries.",
+        "context": [
+            "to this embedding model\nand I converted it into numbers\nnow I used\nthis embedding model\nin this converted embedding\nand this is a deep learning model\nto convert this\nI would have to use compute\ntime, cost\nbecause I haven't developed it\nI am using it from somewhere\nso I have to bear the cost of\nAPI calls\nso I can't throw it\nso what I have to do\nI have to save these embeddings\n",
+            " tutor told me\nso I need exactly that answer\nso in this particular phase\nwhat will happen\nmy query\nwill be converted to a query vector\nbecause again\nmy model cannot understand text\nso I will convert it to numbers\nand to convert it to numbers\nI will use the same embedding model\nnow what will be the benefit\nusing the same embedding model\nthe benefit will be\nlike my chunks have been converted to vectors\nin the same style\nmy query",
+            "represent it in numbers\nwe don't just represent it in numbers\nwe use a smart\napproach in it\nour embedding models\nconvert text into numbers\nbut at the time\nof this conversion\nwhatever meaning is there in our text\nif I tell it in technical terms\nit is called semantic meaning\nmeans\nthe intent of my text\nis captured in numbers\nso what I did\nI sent every chunk\nto this embedding model\nand I converted it"
+        ],
+        "source_file": "C:/Users/abubakar/Desktop/llm_project/data/processed/3.txt"
+    },
+    {
+        "input": "How does embedding model encode text into vectors, and how does query vector capture semantics?",
+        "actual_output": null,
+        "expected_output": "An embedding model maps text to a fixed‑size vector by feeding the tokenized input through a neural network (often a transformer). The network’s final hidden state is projected into a dense vector space where semantically similar texts lie close together. When a query is processed, the same model generates a query vector that captures the query’s intent and meaning in the same vector space, allowing direct comparison (e.g., cosine similarity) with pre‑computed document vectors for retrieval.",
+        "context": [
+            "to this embedding model\nand I converted it into numbers\nnow I used\nthis embedding model\nin this converted embedding\nand this is a deep learning model\nto convert this\nI would have to use compute\ntime, cost\nbecause I haven't developed it\nI am using it from somewhere\nso I have to bear the cost of\nAPI calls\nso I can't throw it\nso what I have to do\nI have to save these embeddings\n",
+            " tutor told me\nso I need exactly that answer\nso in this particular phase\nwhat will happen\nmy query\nwill be converted to a query vector\nbecause again\nmy model cannot understand text\nso I will convert it to numbers\nand to convert it to numbers\nI will use the same embedding model\nnow what will be the benefit\nusing the same embedding model\nthe benefit will be\nlike my chunks have been converted to vectors\nin the same style\nmy query",
+            "represent it in numbers\nwe don't just represent it in numbers\nwe use a smart\napproach in it\nour embedding models\nconvert text into numbers\nbut at the time\nof this conversion\nwhatever meaning is there in our text\nif I tell it in technical terms\nit is called semantic meaning\nmeans\nthe intent of my text\nis captured in numbers\nso what I did\nI sent every chunk\nto this embedding model\nand I converted it"
+        ],
+        "source_file": "C:/Users/abubakar/Desktop/llm_project/data/processed/3.txt"
+    }
+]
