@@ -1,0 +1,50 @@
+{
+  "5c86fd94-c0d3-49c8-a229-e4692d86fa39": {
+    "id": "5c86fd94-c0d3-49c8-a229-e4692d86fa39",
+    "name": "New Session",
+    "created_at": "2026-12-21T20:09:41.569516",
+    "is_named": true,
+    "messages": [
+      {
+        "role": "user",
+        "content": "hey"
+      },
+      {
+        "role": "assistant",
+        "content": "I don't know. "
+      },
+      {
+        "role": "user",
+        "content": "can you help me?"
+      },
+      {
+        "role": "assistant",
+        "content": "Sure! Here\u2019s a quick, simple guide to get you started with the OpenAI API:\n\n1. **Get an API key**  \n   - Sign up at [OpenAI](https://platform.openai.com/) and copy your secret key.\n\n2. **Install the SDK**  \n   ```bash\n   pip install openai\n   ```\n\n3. **Create a client and call a model**  \n   ```python\n   import openai\n\n   # Set your API key\n   openai.api_key = \"YOUR_API_KEY\"\n\n   # Create a client instance (optional, you can use the global client)\n   client = openai.OpenAI()\n\n   # Call a model (e.g., GPT\u20114)\n   response = client.chat.completions.create(\n       model=\"gpt-4o-mini\",\n       messages=[\n           {\"role\": \"user\", \"content\": \"Hello, how can I use the API?\"}\n       ]\n   )\n\n   # Print the assistant\u2019s reply\n   print(response.choices[0].message.content)\n   ```\n\n4. **Use the response**  \n   - The `response` object contains the assistant\u2019s reply, usage info, and more. You can extract and use it in your app.\n\nThat\u2019s it! You now have a basic script that talks to the OpenAI model. From here, you can build more complex interactions, integrate with your own data, or add it to a web or mobile app. Let me know if you need help with a specific part of the integration. "
+      }
+    ]
+  },
+  "71175012-f2b5-40ce-a0b0-062995532e5a": {
+    "id": "71175012-f2b5-40ce-a0b0-062995532e5a",
+    "name": "New Session",
+    "created_at": "2026-12-21T20:11:32.498431",
+    "is_named": true,
+    "messages": [
+      {
+        "role": "user",
+        "content": "Why are frontier AI labs like OpenAI and Anthropic filing for an IPO?"
+      },
+      {
+        "role": "assistant",
+        "content": "Frontier AI labs such as OpenAI and Anthropic are filing for an IPO mainly to raise the large amounts of capital they need to cover the high costs of building and running their AI models. These models require huge data\u2011center infrastructure, specialized chips, and a lot of energy, so the companies need fresh money to keep expanding and improving their technology.  \n\nThe IPO also helps them stabilize any financial risk and gives them a public market valuation that can support future growth. In addition, the Indian government\u2019s push to embed AI into the country\u2019s digital infrastructure (like linking AI to Aadhaar) is seen as a catalyst, encouraging these labs to go public so they can participate in that broader digital strategy. "
+      },
+      {
+        "role": "user",
+        "content": "What is an S-1 form and who is it submitted to?"
+      },
+      {
+        "role": "assistant",
+        "content": "An S\u20111 form is a registration statement that a company files with the U.S. Securities and Exchange Commission (SEC). It\u2019s essentially the company\u2019s \u201cresume\u201d for investors, detailing its business, financials, risks, and plans. The company submits the S\u20111 to the SEC before it can offer shares to the public. "
+      }
+    ]
+  }
+}

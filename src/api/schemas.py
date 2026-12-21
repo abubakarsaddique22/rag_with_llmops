@@ -55,10 +55,7 @@ class DebugRAGStateResponse(BaseModel):
     response: str | None = None
 
 
-class DebugGuardrailedRAGStateResponse(DebugRAGStateResponse):
-    guardrail_status: str | None = None
-    guardrail_stage: str | None = None
-    guardrail_message: str | None = None
+
 
 
 class UploadedFilesResponse(BaseModel):

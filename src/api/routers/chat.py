@@ -9,7 +9,7 @@ from langfuse import get_client, propagate_attributes
 from langfuse.langchain import CallbackHandler
 
 from app.clients import logger
-from app.rag_workflow_with_guardrails import graph
+from app.rag_workflow import graph
 from app.vector_store import app_params, vs
 
 from api.schemas import ChatRequest, UploadedFilesResponse
