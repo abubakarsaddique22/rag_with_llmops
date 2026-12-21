@@ -10,7 +10,7 @@ rag_app:
   tokenizer_encoding: o200k_base
   collection_name: rag_demo_nomic_c200    # naya naam: purana rag_demo bge (384-dim) tha, mix nahi hona chahiye
   search_type: similarity
-  k: 4
+  k: 5
   contextual_compression: false      # 1.7b model ke sath slow/noisy hai; true karke try kar sakte hain
   compression_llm: qwen3:1.7b
 
