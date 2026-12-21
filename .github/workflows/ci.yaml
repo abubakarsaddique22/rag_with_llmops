@@ -24,6 +24,9 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  PYTHONPATH: ${{ github.workspace }}:${{ github.workspace }}/src
+
 jobs:
   experiment:
     name: Rebuild vector store & run experiment
