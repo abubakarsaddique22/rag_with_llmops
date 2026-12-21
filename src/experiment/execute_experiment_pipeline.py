@@ -14,6 +14,7 @@ from typing import Literal
 import json
 import mlflow
 import logging
+import dagshub
 from logging import INFO
 from utils.mlflow_utils import log_run_info, demote_stale_challengers
 
@@ -108,6 +109,10 @@ def return_code_files():
 
 
 if __name__ == "__main__":
+
+    dagshub.init(repo_owner='abubakarsaddique3434', repo_name='rag_with_llmops', mlflow=True)
+
+    mlflow.set_tracking_uri("https://dagshub.com/abubakarsaddique3434/rag_with_llmops.mlflow")
     # set the experiment name
     mlflow.set_experiment("rag-app")
     
@@ -190,10 +195,10 @@ if __name__ == "__main__":
         logger.info("code files logged")
     
         # set tag for the run
-        # mlflow.set_tag("phase", "noise_threshold")
+        mlflow.set_tag("phase", "noise_threshold")
 
         # mark this run as the candidate for the regression / promotion gates
-        mlflow.set_tag("stage", "challenger")
+        # mlflow.set_tag("stage", "challenger")
         logger.info("Run tagged stage=challenger")
         
     # extract info from run
