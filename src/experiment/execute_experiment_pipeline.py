@@ -195,10 +195,12 @@ if __name__ == "__main__":
         logger.info("code files logged")
     
         # set tag for the run
-        mlflow.set_tag("phase", "noise_threshold")
+        # (noise threshold nikalne ke liye repeat runs chalane hon to is line ko
+        #  uncomment karein aur neeche wali stage=challenger line comment kar dein)
+        # mlflow.set_tag("phase", "noise_threshold")
 
         # mark this run as the candidate for the regression / promotion gates
-        # mlflow.set_tag("stage", "challenger")
+        mlflow.set_tag("stage", "challenger")
         logger.info("Run tagged stage=challenger")
         
     # extract info from run
