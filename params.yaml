@@ -1,7 +1,7 @@
 # application parameters
 rag_app:
   prompt_label: production
-  llm_provider: ollama                 # groq | ollama
+  llm_provider: ollama                 # ollama
   llm: gpt-oss:20b-cloud        # Groq ka model ID (ollama ho to e.g. qwen3:1.7b)
   embedding_model: nomic-embed-text:latest
   embedding_dimensions: 768          # nomic-embed-text ka asli size (3072 ghalat tha)

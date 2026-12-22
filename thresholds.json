@@ -3,10 +3,10 @@
         "Contextual Recall": 0.07778174593052022,
         "Contextual Precision": 0.08485281374238571,
         "Answer Relevancy": 0.0,
-        "Faithfulness": 0.056568542494923775,
-        "Contextual Relevancy": 0.028284271247461926,
-        "answer correctness": 0.014142135623730963,
-        "simple explanation": 0.007071067811865403
+        "Faithfulness": 0.04242640687119289,
+        "Contextual Relevancy": 0.014142135623730963,
+        "answer correctness": 0.03535533905932733,
+        "simple explanation": 0.02828427124746185
     },
     "historical_thresholds": null
 }

@@ -129,8 +129,16 @@ if __name__ == "__main__":
     # pre-flight: this run becomes the new challenger, so clear the stage tag
     # off any leftover challenger from a prior (failed or superseded) cycle.
     experiment_id = mlflow.get_experiment_by_name("rag-app").experiment_id
-    demoted = demote_stale_challengers(experiment_id)
-    logger.info(f"Pre-flight: demoted {demoted} stale challenger run(s)")
+
+    # `--noise-run`: noise threshold ke liye repeat run. Ye champion/challenger
+    # tags ko bilkul nahi chhedta (na stale challenger demote, na naya tag).
+    NOISE_RUN = "--noise-run" in sys.argv
+
+    if NOISE_RUN:
+        logger.info("Noise run: stage tags untouched")
+    else:
+        demoted = demote_stale_challengers(experiment_id)
+        logger.info(f"Pre-flight: demoted {demoted} stale challenger run(s)")
 
     with mlflow.start_run() as run:
     
@@ -195,13 +203,15 @@ if __name__ == "__main__":
         logger.info("code files logged")
     
         # set tag for the run
-        # (noise threshold nikalne ke liye repeat runs chalane hon to is line ko
-        #  uncomment karein aur neeche wali stage=challenger line comment kar dein)
-        # mlflow.set_tag("phase", "noise_threshold")
+        # `--noise-run` ke saath ye run sirf noise-threshold sample banta ha (phase tag).
 
-        # mark this run as the candidate for the regression / promotion gates
-        mlflow.set_tag("stage", "challenger")
-        logger.info("Run tagged stage=challenger")
+        if NOISE_RUN:
+            mlflow.set_tag("phase", "noise_threshold")
+            logger.info("Run tagged phase=noise_threshold")
+        else:
+            # mark this run as the candidate for the regression / promotion gates
+            mlflow.set_tag("stage", "challenger")
+            logger.info("Run tagged stage=challenger")
         
     # extract info from run
     run_id = run.info.run_id
