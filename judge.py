@@ -31,6 +31,7 @@ import time
 import asyncio
 import logging
 
+from dotenv import load_dotenv
 from openai import OpenAI, AsyncOpenAI
 from pydantic import BaseModel
 
@@ -43,6 +44,9 @@ except ImportError:                        # na ho to bhi chalay, bas repair fal
     json_repair = None
 
 
+
+# .env se OLLAMA_API_KEY waghera (get_judge import ke waqt hi chal sakta ha)
+load_dotenv()
 
 log = logging.getLogger("judge")
 
@@ -57,11 +61,26 @@ evaluation_params = params_config.evaluation
 async_params = evaluation_params.async_config
 
 JUDGE_MODEL = evaluation_params.judge_llm
-OLLAMA_BASE_URL = "http://localhost:11434/v1"
-OLLAMA_API_KEY = "ollama"   # Ollama ignore karta hai, OpenAI client ko chahiye
+OLLAMA_BASE_URL = "http://localhost:11434/v1"        # local Ollama server
+OLLAMA_CLOUD_BASE_URL = "https://ollama.com/v1"      # Ollama Cloud (direct API)
+OLLAMA_API_KEY = "ollama"   # local server ke liye: Ollama ignore karta hai, OpenAI client ko chahiye
 OLLAMA_MAX_CONCURRENT = async_params.max_concurrent
 OLLAMA_TIMEOUT = 300.0
 OLLAMA_MAX_RETRIES = 4
+
+
+def _resolve_endpoint(model: str) -> tuple[str, str, str]:
+    """(model_name, base_url, api_key) -- kahan baat karni ha.
+
+    OLLAMA_API_KEY set ho aur model "-cloud" wala ho -> seedha Ollama Cloud
+    (GitHub Actions jaisi jagah jahan local Ollama server nahi hota). Direct API
+    par "-cloud" suffix nahi lagta: gpt-oss:20b-cloud -> gpt-oss:20b.
+    Warna local server (jaisa pehle tha).
+    """
+    cloud_key = os.environ.get("OLLAMA_API_KEY")
+    if cloud_key and model.endswith("-cloud"):
+        return model.removesuffix("-cloud"), OLLAMA_CLOUD_BASE_URL, cloud_key
+    return model, OLLAMA_BASE_URL, OLLAMA_API_KEY
 
 
 def _is_rate_limit(err: Exception) -> bool:
@@ -85,12 +104,17 @@ class OllamaJudge(DeepEvalBaseLLM):
     def __init__(
         self,
         model: str = JUDGE_MODEL,
-        base_url: str = OLLAMA_BASE_URL,
-        api_key: str = OLLAMA_API_KEY,
+        base_url: str | None = None,
+        api_key: str | None = None,
         max_retries: int = OLLAMA_MAX_RETRIES,
         timeout: float = OLLAMA_TIMEOUT,
         max_concurrent: int = OLLAMA_MAX_CONCURRENT,
     ):
+        # base_url / api_key na diye hon to model ke hisab se local ya cloud chunna jata ha
+        model, resolved_url, resolved_key = _resolve_endpoint(model)
+        base_url = base_url or resolved_url
+        api_key = api_key or resolved_key
+
         self.model = model
         self.base_url = base_url
         self.max_retries = max_retries
@@ -254,7 +278,7 @@ def get_judge(model: str | None = None) -> OllamaJudge:
     model = model or JUDGE_MODEL
     if model not in _judges:
         _judges[model] = OllamaJudge(model=model)
-        print(f"[judge] {model} @ {OLLAMA_BASE_URL} (max_concurrent={OLLAMA_MAX_CONCURRENT})")
+        print(f"[judge] {_judges[model].model} @ {_judges[model].base_url} (max_concurrent={OLLAMA_MAX_CONCURRENT})")
     return _judges[model]
 
 

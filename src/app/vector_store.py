@@ -167,14 +167,11 @@ def get_retriever():
     if app_params.contextual_compression:
         from langchain_classic.retrievers import ContextualCompressionRetriever
         from langchain_classic.retrievers.document_compressors import LLMChainExtractor
-        from langchain_ollama import ChatOllama
+        from app.clients import get_chat_model
 
+        # get_chat_model local ya Ollama Cloud (OLLAMA_API_KEY) khud chun leta ha
         compressor = LLMChainExtractor.from_llm(
-            ChatOllama(
-                model=app_params.compression_llm or app_params.llm,
-                temperature=0,
-                reasoning=False,
-            )
+            get_chat_model(app_params.compression_llm or app_params.llm)
         )
         retriever = ContextualCompressionRetriever(
             base_compressor=compressor, base_retriever=retriever

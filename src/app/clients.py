@@ -28,8 +28,12 @@ logger.propagate = False
 formatter = Formatter(fmt="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
 handler.setFormatter(fmt=formatter)
 
-# local Ollama server (default port 11434)
+# local Ollama server (default port 11434) -- embeddings aur local models yahin chalte hain
 OLLAMA_BASE_URL = os.environ.get("OLLAMA_BASE_URL", "http://localhost:11434")
+
+# Ollama Cloud (direct API). Jab OLLAMA_API_KEY set ho (jaise GitHub Actions secret),
+# to "-cloud" wale models local server ke bajaye seedha ollama.com par jate hain.
+OLLAMA_CLOUD_URL = "https://ollama.com"
 
 # litellm (used by the guardrails-ai hub validators) reads this env var
 os.environ.setdefault("OLLAMA_API_BASE", OLLAMA_BASE_URL)
@@ -37,16 +41,31 @@ os.environ.setdefault("OLLAMA_API_BASE", OLLAMA_BASE_URL)
 
 def get_chat_model(model: str | None = None, temperature: float = 0):
     # Default model (model=None) follows params.yaml's llm_provider (groq/ollama).
-    # An explicitly passed model name is always a local Ollama model.
+    # An explicitly passed model name is an Ollama model.
     if model is None and app_params.llm_provider == "groq":
         from langchain_groq import ChatGroq
 
         return ChatGroq(model=app_params.llm, temperature=temperature)
 
+    model_name = model or app_params.llm
+    api_key = os.environ.get("OLLAMA_API_KEY")
+
+    if api_key and model_name.endswith("-cloud"):
+        # Cloud model + API key => seedha Ollama Cloud API (CI me local Ollama
+        # server nahi hota). Direct API par model name me "-cloud" suffix nahi
+        # hota: gpt-oss:20b-cloud -> gpt-oss:20b
+        return ChatOllama(
+            model=model_name.removesuffix("-cloud"),
+            base_url=OLLAMA_CLOUD_URL,
+            client_kwargs={"headers": {"Authorization": f"Bearer {api_key}"}},
+            temperature=temperature,
+            reasoning=False,
+        )
+
     # reasoning=False turns off qwen3's <think> mode so the answer comes back
     # clean and fast.
     return ChatOllama(
-        model=model or app_params.llm,
+        model=model_name,
         base_url=OLLAMA_BASE_URL,
         temperature=temperature,
         reasoning=False,

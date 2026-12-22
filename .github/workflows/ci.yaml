@@ -34,6 +34,8 @@ jobs:
     # Eval loop + 7-metric LLM-as-judge over the golden set is long-running.
     timeout-minutes: 60
     env:
+      # LLM + judge (gpt-oss:20b-cloud): src/app/clients.py aur judge.py is key ke saath
+      # seedha Ollama Cloud (ollama.com) se baat karte hain -- runner par local server nahi chahiye.
       OLLAMA_API_KEY: ${{ secrets.OLLAMA_API_KEY }}
       # dagshub.init() reads this and wires up MLflow auth against DagsHub.
       DAGSHUB_USER_TOKEN: ${{ secrets.DAGSHUB_USER_TOKEN }}
@@ -59,6 +61,31 @@ jobs:
       - name: Install dependencies
         run: uv sync --frozen
 
+      # Embeddings (nomic-embed-text) cloud model nahi hai, is liye runner par
+      # local Ollama server chahiye -- sirf embeddings ke liye.
+      - name: Install and start Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          if ! curl -fs http://localhost:11434/api/tags > /dev/null; then
+            nohup ollama serve > ollama.log 2>&1 &
+          fi
+          for i in $(seq 1 30); do
+            if curl -fs http://localhost:11434/api/tags > /dev/null; then
+              echo "Ollama is up"
+              exit 0
+            fi
+            sleep 2
+          done
+          echo "Ollama server did not start"
+          cat ollama.log || true
+          exit 1
+
+      - name: Pull embedding model (from params.yaml)
+        run: |
+          EMBED_MODEL=$(uv run python -c "from config.parameter_config import params_config as p; print(p.rag_app.embedding_model)")
+          echo "Pulling $EMBED_MODEL"
+          ollama pull "$EMBED_MODEL"
+
       - name: Rebuild vector store against current params.yaml
         run: uv run src/experiment/ci_rebuild_vector_store.py
 
@@ -81,7 +108,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      # The gate only reads metrics already logged to MLflow; no OpenAI /
+      # The gate only reads metrics already logged to MLflow; no Ollama /
       # Langfuse / vector store needed. dagshub.init() needs just the token.
       DAGSHUB_USER_TOKEN: ${{ secrets.DAGSHUB_USER_TOKEN }}
     steps:

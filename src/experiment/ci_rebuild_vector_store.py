@@ -22,7 +22,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-# load the api keys (OPENAI_API_KEY -- needed to embed)
+# load the api keys / env (embedding local Ollama server se hoti ha, OLLAMA_BASE_URL optional)
 load_dotenv()
 
 ROOT_DIR = Path(__file__).resolve().parent.parent.parent
